@@ -10,6 +10,7 @@ import Auth from "./pages/Auth";
 import Admin from "./pages/Admin";
 import FaultCodeRedirect from "./pages/FaultCodeRedirect";
 import ProductPage from "./pages/ProductPage";
+import Games from "./pages/Games";
 import { AuthProvider } from "./providers/AuthProvider";
 
 const queryClient = new QueryClient({
@@ -36,6 +37,7 @@ function App() {
               <Route path="/admin" element={<Admin />} />
               <Route path="/faultcode" element={<FaultCodeRedirect />} />
               <Route path="/products/:slug" element={<ProductPage />} />
+              <Route path="/games" element={<Games />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
             </Routes>

@@ -7,7 +7,10 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "VITE_");
 
   return {
-    base: env.VITE_BASE_URL || "./", // 👈 build sırasında env'den okur
+    // Site is served from the custom-domain root (wolfscatt.com), so
+    // asset URLs must be absolute: a relative "./" base breaks deep
+    // links such as /games/ (assets resolve to /games/assets/...).
+    base: env.VITE_BASE_URL || "/",
     server: {
       host: "::",
       port: 8080,

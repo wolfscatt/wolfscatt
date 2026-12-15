@@ -77,6 +77,16 @@ const Navbar = () => {
                 {item.label}
               </button>
             ))}
+            <button
+              onClick={() => navigate('/games')}
+              className={`transition-colors duration-300 font-medium ${
+                location.pathname.startsWith('/games')
+                  ? 'text-primary'
+                  : 'text-foreground/80 hover:text-primary'
+              }`}
+            >
+              Games
+            </button>
             <a
               href="https://github.com/wolfscatt"
               target="_blank"
@@ -109,6 +119,19 @@ const Navbar = () => {
                 {item.label}
               </button>
             ))}
+            <button
+              onClick={() => {
+                setIsMobileMenuOpen(false);
+                navigate('/games');
+              }}
+              className={`block w-full text-left transition-colors py-2 ${
+                location.pathname.startsWith('/games')
+                  ? 'text-primary'
+                  : 'text-foreground/80 hover:text-primary'
+              }`}
+            >
+              Games
+            </button>
             <a
               href="https://github.com/wolfscatt"
               target="_blank"

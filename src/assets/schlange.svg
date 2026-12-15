@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Schlange.io artwork">
+  <defs>
+    <linearGradient id="snake" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#34d399"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="#081118"/>
+  <rect width="800" height="450" fill="url(#glow)"/>
+  <g stroke="#22d3ee" stroke-opacity="0.08">
+    <path d="M0 56H800M0 112H800M0 168H800M0 224H800M0 280H800M0 336H800M0 392H800"/>
+    <path d="M100 0V450M200 0V450M300 0V450M400 0V450M500 0V450M600 0V450M700 0V450"/>
+  </g>
+  <g fill="#f472b6">
+    <circle cx="150" cy="90" r="6"/><circle cx="640" cy="120" r="6"/>
+    <circle cx="560" cy="330" r="6"/><circle cx="210" cy="350" r="6"/>
+  </g>
+  <g fill="#facc15">
+    <circle cx="420" cy="80" r="5"/><circle cx="110" cy="250" r="5"/>
+    <circle cx="690" cy="260" r="5"/><circle cx="330" cy="380" r="5"/>
+  </g>
+  <g fill="url(#snake)">
+    <circle cx="170" cy="300" r="13" opacity="0.45"/>
+    <circle cx="205" cy="278" r="15" opacity="0.55"/>
+    <circle cx="240" cy="252" r="17" opacity="0.65"/>
+    <circle cx="272" cy="224" r="19" opacity="0.75"/>
+    <circle cx="302" cy="196" r="21" opacity="0.85"/>
+    <circle cx="332" cy="170" r="23" opacity="0.92"/>
+    <circle cx="364" cy="150" r="25"/>
+    <circle cx="398" cy="138" r="27"/>
+    <circle cx="434" cy="132" r="29"/>
+  </g>
+  <circle cx="444" cy="126" r="5" fill="#081118"/>
+  <circle cx="444" cy="142" r="5" fill="#081118"/>
+  <text x="48" y="82" font-family="Orbitron, sans-serif" font-size="34" font-weight="700" fill="#e0faff">SCHLANGE<tspan fill="#22d3ee">.IO</tspan></text>
+</svg>

@@ -34,10 +34,11 @@ jobs:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
           VITE_SUPABASE_PROJECT_ID: ${{ secrets.VITE_SUPABASE_PROJECT_ID }}
-        run: npm run build -- --base=./  # 👈 Vite burada build edilir
-
-      - name: Copy index.html to 404.html for SPA routes
-        run: cp dist/index.html dist/404.html
+        # Absolute base: deep links (/games/, /project/:id, ...) must load
+        # assets from the site root. The postbuild hook (scripts/copy-games.mjs)
+        # then publishes games/, dist/games/index.html, dist/404.html and CNAME
+        # into dist/ before the artifact is uploaded.
+        run: npm run build -- --base=/
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
