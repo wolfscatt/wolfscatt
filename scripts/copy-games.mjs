@@ -55,6 +55,46 @@ for (const file of (await readdir(schlangeAssetsDir)).filter((f) => f.endsWith('
   }
 }
 
+// Validate Meme Bil Bakalım Next.js static export under games/meme-bil-bakalim/.
+const memeDir = path.join(gamesDir, 'meme-bil-bakalim');
+const memeIndex = path.join(memeDir, 'index.html');
+const memeLobbyIndex = path.join(memeDir, 'lobby', 'index.html');
+const MEME_EXPECTED_PREFIX = '/games/meme-bil-bakalim/_next/static/';
+await assertFile(memeIndex, `Missing ${memeIndex}. The Meme Bil Bakalım static export must exist under games/meme-bil-bakalim/.`);
+await assertFile(memeLobbyIndex, `Missing ${memeLobbyIndex}. The Meme Bil Bakalım lobby export must exist under games/meme-bil-bakalim/lobby/.`);
+
+const memeHtml = await readFile(memeIndex, 'utf8');
+if (!memeHtml.includes(MEME_EXPECTED_PREFIX)) {
+  throw new Error(`games/meme-bil-bakalim/index.html must reference ${MEME_EXPECTED_PREFIX} assets. Rebuild with NEXT_PUBLIC_BASE_PATH=/games/meme-bil-bakalim.`);
+}
+const memeReferencedAssets = [...memeHtml.matchAll(/\/games\/meme-bil-bakalim\/_next\/static\/([^"'?\s<>\\]+)/g)].map((m) => m[1]);
+if (memeReferencedAssets.length === 0) {
+  throw new Error('games/meme-bil-bakalim/index.html references no concrete assets under /games/meme-bil-bakalim/_next/static/.');
+}
+const memeStaticDir = path.join(memeDir, '_next', 'static');
+for (const relAsset of memeReferencedAssets) {
+  await assertFile(
+    path.join(memeStaticDir, relAsset),
+    `Asset "${MEME_EXPECTED_PREFIX}${relAsset}" referenced by games/meme-bil-bakalim/index.html is missing from games/meme-bil-bakalim/_next/static/.`,
+  );
+}
+
+async function scanNoLocalhost(dir) {
+  const entries = await readdir(dir, { withFileTypes: true });
+  for (const entry of entries) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      await scanNoLocalhost(full);
+    } else if (/\.(html|js|css|txt)$/i.test(entry.name)) {
+      const content = await readFile(full, 'utf8');
+      if (content.includes('localhost:2567') || content.includes('localhost:3000')) {
+        throw new Error(`${path.relative(root, full)} still references localhost. Rebuild Meme Bil Bakalım with production env vars.`);
+      }
+    }
+  }
+}
+await scanNoLocalhost(memeDir);
+
 await cp(gamesDir, path.join(distDir, 'games'), { recursive: true });
 
 // /games/ is served by the main SPA; publish a real index.html there so

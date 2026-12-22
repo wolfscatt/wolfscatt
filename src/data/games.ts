@@ -1,4 +1,5 @@
 import schlangeArtwork from '@/assets/schlange.svg';
+import memeBilBakalimArtwork from '@/assets/meme-bil-bakalim.svg';
 
 export interface Game {
   title: string;
@@ -21,5 +22,13 @@ export const games: Game[] = [
     href: '/games/schlange/',
     artwork: schlangeArtwork,
     artworkAlt: 'Schlange.io gameplay artwork',
+  },
+  {
+    title: 'Meme Bil Bakalım',
+    category: 'Multiplayer Trivia',
+    description: 'Real-time multiplayer meme and culture trivia rooms with live scoring.',
+    href: '/games/meme-bil-bakalim/',
+    artwork: memeBilBakalimArtwork,
+    artworkAlt: 'Meme Bil Bakalım gameplay artwork',
   },
 ];

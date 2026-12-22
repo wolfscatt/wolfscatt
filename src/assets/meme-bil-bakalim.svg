@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Meme Bil Bakalım artwork">
+  <defs>
+    <linearGradient id="amber" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f59e0b"/>
+      <stop offset="1" stop-color="#fb7185"/>
+    </linearGradient>
+    <linearGradient id="meme" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a855f7"/>
+      <stop offset="1" stop-color="#ec4899"/>
+    </linearGradient>
+    <radialGradient id="glowAmber" cx="0.28" cy="0.35" r="0.55">
+      <stop offset="0" stop-color="#f59e0b" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowMeme" cx="0.78" cy="0.65" r="0.5">
+      <stop offset="0" stop-color="#c084fc" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#c084fc" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="#121318"/>
+  <rect width="800" height="450" fill="url(#glowAmber)"/>
+  <rect width="800" height="450" fill="url(#glowMeme)"/>
+  <g stroke="#f59e0b" stroke-opacity="0.07">
+    <path d="M0 56H800M0 112H800M0 168H800M0 224H800M0 280H800M0 336H800M0 392H800"/>
+    <path d="M100 0V450M200 0V450M300 0V450M400 0V450M500 0V450M600 0V450M700 0V450"/>
+  </g>
+  <rect x="440" y="106" width="290" height="104" rx="18" fill="#1b1d26" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="2"/>
+  <rect x="462" y="130" width="96" height="18" rx="9" fill="url(#meme)"/>
+  <rect x="462" y="160" width="218" height="12" rx="6" fill="#e5e7eb" fill-opacity="0.85"/>
+  <rect x="462" y="182" width="154" height="10" rx="5" fill="#9ca3af" fill-opacity="0.55"/>
+  <g>
+    <rect x="440" y="232" width="136" height="58" rx="14" fill="#1b1d26" stroke="#374151" stroke-width="1.5"/>
+    <circle cx="464" cy="261" r="12" fill="#f59e0b" fill-opacity="0.22"/>
+    <text x="464" y="266" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#fbbf24">A</text>
+    <rect x="486" y="255" width="72" height="10" rx="5" fill="#d1d5db" fill-opacity="0.65"/>
+
+    <rect x="594" y="232" width="136" height="58" rx="14" fill="#1f172a" stroke="#ec4899" stroke-opacity="0.7" stroke-width="2"/>
+    <circle cx="618" cy="261" r="12" fill="url(#meme)"/>
+    <text x="618" y="266" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#ffffff">B</text>
+    <rect x="640" y="255" width="72" height="10" rx="5" fill="#fdf2f8" fill-opacity="0.9"/>
+
+    <rect x="440" y="306" width="136" height="58" rx="14" fill="#1b1d26" stroke="#374151" stroke-width="1.5"/>
+    <circle cx="464" cy="335" r="12" fill="#38bdf8" fill-opacity="0.2"/>
+    <text x="464" y="340" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#7dd3fc">C</text>
+    <rect x="486" y="329" width="66" height="10" rx="5" fill="#d1d5db" fill-opacity="0.5"/>
+
+    <rect x="594" y="306" width="136" height="58" rx="14" fill="#1b1d26" stroke="#374151" stroke-width="1.5"/>
+    <circle cx="618" cy="335" r="12" fill="#34d399" fill-opacity="0.2"/>
+    <text x="618" y="340" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#6ee7b7">D</text>
+    <rect x="640" y="329" width="74" height="10" rx="5" fill="#d1d5db" fill-opacity="0.5"/>
+  </g>
+  <rect x="56" y="256" width="320" height="108" rx="18" fill="#181a22" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1.5"/>
+  <circle cx="94" cy="294" r="16" fill="url(#amber)"/>
+  <circle cx="122" cy="294" r="16" fill="url(#meme)"/>
+  <circle cx="150" cy="294" r="16" fill="#38bdf8"/>
+  <rect x="184" y="284" width="160" height="10" rx="5" fill="#f3f4f6" fill-opacity="0.8"/>
+  <rect x="184" y="302" width="110" height="8" rx="4" fill="#9ca3af" fill-opacity="0.5"/>
+  <rect x="78" y="330" width="276" height="10" rx="5" fill="#272a36"/>
+  <rect x="78" y="330" width="196" height="10" rx="5" fill="url(#amber)"/>
+  <text x="56" y="138" font-family="Orbitron, sans-serif" font-size="38" font-weight="700" fill="#fef3c7">MEME</text>
+  <text x="56" y="186" font-family="Orbitron, sans-serif" font-size="38" font-weight="700" fill="url(#amber)">BİL BAKALIM</text>
+  <text x="56" y="222" font-family="Inter, sans-serif" font-size="16" font-weight="600" letter-spacing="2" fill="#c084fc">MULTIPLAYER TRIVIA</text>
+</svg>
