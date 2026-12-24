@@ -1,5 +1,5 @@
-/* Scoped static asset service worker for Meme Bil Bakalım. */
-const CACHE_NAME = 'mbb-static-v1';
+/* Scoped static asset service worker for Miim Bil Bakalım. */
+const CACHE_NAME = 'mbb-static-v2';
 const EXCLUDED_SEGMENTS = ['/api/', '/matchmake/', '/mbb/', '/trivia-media/'];
 const STATIC_PREFIXES = ['/_next/static/', '/icons/', '/audio/'];
 const STATIC_EXTENSIONS = ['.ico', '.png', '.svg', '.json'];
