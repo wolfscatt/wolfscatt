@@ -55,13 +55,13 @@ for (const file of (await readdir(schlangeAssetsDir)).filter((f) => f.endsWith('
   }
 }
 
-// Validate Meme Bil Bakalım Next.js static export under games/meme-bil-bakalim/.
+// Validate Miim Bil Bakalım Next.js static export under games/meme-bil-bakalim/.
 const memeDir = path.join(gamesDir, 'meme-bil-bakalim');
 const memeIndex = path.join(memeDir, 'index.html');
 const memeLobbyIndex = path.join(memeDir, 'lobby', 'index.html');
 const MEME_EXPECTED_PREFIX = '/games/meme-bil-bakalim/_next/static/';
-await assertFile(memeIndex, `Missing ${memeIndex}. The Meme Bil Bakalım static export must exist under games/meme-bil-bakalim/.`);
-await assertFile(memeLobbyIndex, `Missing ${memeLobbyIndex}. The Meme Bil Bakalım lobby export must exist under games/meme-bil-bakalim/lobby/.`);
+await assertFile(memeIndex, `Missing ${memeIndex}. The Miim Bil Bakalım static export must exist under games/meme-bil-bakalim/.`);
+await assertFile(memeLobbyIndex, `Missing ${memeLobbyIndex}. The Miim Bil Bakalım lobby export must exist under games/meme-bil-bakalim/lobby/.`);
 
 const memeHtml = await readFile(memeIndex, 'utf8');
 if (!memeHtml.includes(MEME_EXPECTED_PREFIX)) {
@@ -88,7 +88,7 @@ async function scanNoLocalhost(dir) {
     } else if (/\.(html|js|css|txt)$/i.test(entry.name)) {
       const content = await readFile(full, 'utf8');
       if (content.includes('localhost:2567') || content.includes('localhost:3000')) {
-        throw new Error(`${path.relative(root, full)} still references localhost. Rebuild Meme Bil Bakalım with production env vars.`);
+        throw new Error(`${path.relative(root, full)} still references localhost. Rebuild Miim Bil Bakalım with production env vars.`);
       }
     }
   }

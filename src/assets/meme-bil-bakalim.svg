@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Meme Bil Bakalım artwork">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Miim Bil Bakalım artwork">
   <defs>
     <linearGradient id="amber" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#f59e0b"/>
@@ -57,7 +57,7 @@
   <rect x="184" y="302" width="110" height="8" rx="4" fill="#9ca3af" fill-opacity="0.5"/>
   <rect x="78" y="330" width="276" height="10" rx="5" fill="#272a36"/>
   <rect x="78" y="330" width="196" height="10" rx="5" fill="url(#amber)"/>
-  <text x="56" y="138" font-family="Orbitron, sans-serif" font-size="38" font-weight="700" fill="#fef3c7">MEME</text>
+  <text x="56" y="138" font-family="Orbitron, sans-serif" font-size="38" font-weight="700" fill="#fef3c7">MİİM</text>
   <text x="56" y="186" font-family="Orbitron, sans-serif" font-size="38" font-weight="700" fill="url(#amber)">BİL BAKALIM</text>
   <text x="56" y="222" font-family="Inter, sans-serif" font-size="16" font-weight="600" letter-spacing="2" fill="#c084fc">MULTIPLAYER TRIVIA</text>
 </svg>

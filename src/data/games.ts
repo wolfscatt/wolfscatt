@@ -24,11 +24,11 @@ export const games: Game[] = [
     artworkAlt: 'Schlange.io gameplay artwork',
   },
   {
-    title: 'Meme Bil Bakalım',
+    title: 'Miim Bil Bakalım',
     category: 'Multiplayer Trivia',
     description: 'Real-time multiplayer meme and culture trivia rooms with live scoring.',
     href: '/games/meme-bil-bakalim/',
     artwork: memeBilBakalimArtwork,
-    artworkAlt: 'Meme Bil Bakalım gameplay artwork',
+    artworkAlt: 'Miim Bil Bakalım gameplay artwork',
   },
 ];
