@@ -1,5 +1,5 @@
 import schlangeArtwork from '@/assets/schlange.svg';
-import memeBilBakalimArtwork from '@/assets/meme-bil-bakalim.svg';
+import miimBilBakalimArtwork from '@/assets/miim-bil-bakalim.svg';
 
 export interface Game {
   title: string;
@@ -27,8 +27,8 @@ export const games: Game[] = [
     title: 'Miim Bil Bakalım',
     category: 'Multiplayer Trivia',
     description: 'Real-time multiplayer meme and culture trivia rooms with live scoring.',
-    href: '/games/meme-bil-bakalim/',
-    artwork: memeBilBakalimArtwork,
+    href: '/games/miim-bil-bakalim/',
+    artwork: miimBilBakalimArtwork,
     artworkAlt: 'Miim Bil Bakalım gameplay artwork',
   },
 ];
