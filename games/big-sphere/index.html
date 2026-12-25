@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <title>Big Sphere.io</title>
+    <meta
+      name="description"
+      content="Big Sphere.io is a free real-time arena game in your browser. Eat smaller spheres, outrun bigger ones, split to attack and climb the leaderboard."
+    />
+    <meta name="theme-color" content="#080d24" />
+    <link rel="icon" type="image/svg+xml" href="/games/big-sphere/favicon.svg" />
+    <script type="module" crossorigin src="/games/big-sphere/assets/index-B8caVmug.js"></script>
+    <link rel="modulepreload" crossorigin href="/games/big-sphere/assets/net-C2AIOnut.js">
+    <link rel="modulepreload" crossorigin href="/games/big-sphere/assets/three-gUHeTCUY.js">
+    <link rel="stylesheet" crossorigin href="/games/big-sphere/assets/index-DaAVWnyY.css">
+  </head>
+  <body data-phase="menu" data-input="mouse">
+    <canvas id="stage" aria-label="Game arena"></canvas>
+
+    <svg width="0" height="0" aria-hidden="true" class="defs">
+      <defs>
+        <radialGradient id="sphere-sun" cx=".34" cy=".28" r=".85">
+          <stop offset="0" stop-color="#ffeca8" />
+          <stop offset=".45" stop-color="#ffcf3f" />
+          <stop offset="1" stop-color="#d07a1f" />
+        </radialGradient>
+      </defs>
+      <symbol id="icon-gear" viewBox="0 0 24 24">
+        <path
+          d="M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8Z M12 2.8v2.4 M12 18.8v2.4 M2.8 12h2.4 M18.8 12h2.4 M5.5 5.5l1.7 1.7 M16.8 16.8l1.7 1.7 M5.5 18.5l1.7-1.7 M16.8 7.2l1.7-1.7"
+        />
+      </symbol>
+      <symbol id="icon-pause" viewBox="0 0 24 24"><path d="M8.5 5.5v13 M15.5 5.5v13" /></symbol>
+      <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6" /></symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12 M18 6 6 18" /></symbol>
+      <symbol id="icon-split" viewBox="0 0 32 32">
+        <circle cx="10" cy="16" r="7" />
+        <circle cx="23.5" cy="16" r="5" />
+      </symbol>
+      <symbol id="icon-eject" viewBox="0 0 32 32">
+        <circle cx="12" cy="18" r="8.5" />
+        <circle cx="25" cy="8" r="2.6" />
+        <path d="m19.5 12.5 1.5-1.3" />
+      </symbol>
+    </svg>
+
+    <main id="menu" data-testid="menu">
+      <h1 class="wordmark">
+        <span class="visually-hidden">Big Sphere.io</span>
+        <svg viewBox="0 4 594 112" aria-hidden="true">
+          <g class="wordmark-stroke">
+            <path d="M10 14v46" />
+            <circle cx="30" cy="60" r="20" />
+            <path d="M71 44v36" />
+            <circle cx="112" cy="60" r="20" />
+            <path d="M132 42v46a20 20 0 0 1-37 11" />
+            <path
+              d="M203 50c-3-7-9-10-16-10-9 0-15 4-15 10 0 14 32 6 32 20 0 6-6 10-16 10-9 0-15-4-17-11"
+            />
+            <path d="M228 42v64" />
+            <circle cx="248" cy="60" r="20" />
+            <path d="M289 14v66 M289 60a18 20 0 0 1 36 0v20" />
+            <path d="M346 60h40a20 20 0 1 0-6 14.5" />
+            <path d="M407 42v38 M407 60a18 20 0 0 1 18-20h3" />
+            <path d="M442 60h40a20 20 0 1 0-6 14.5" />
+          </g>
+          <g class="wordmark-stroke wordmark-suffix">
+            <path d="M504 80v.01 M526 44v36 M526 22v.01" />
+            <circle cx="567" cy="60" r="20" />
+          </g>
+          <circle cx="71" cy="20" r="14" fill="url(#sphere-sun)" />
+          <ellipse
+            cx="66"
+            cy="14"
+            rx="4.2"
+            ry="2.5"
+            transform="rotate(-40 66 14)"
+            fill="#fff"
+            opacity=".9"
+          />
+        </svg>
+      </h1>
+      <p class="tagline">Eat what is smaller. Outrun what is bigger.</p>
+
+      <form id="join-form" novalidate>
+        <label for="nickname">Nickname</label>
+        <div class="join-row">
+          <input
+            id="nickname"
+            data-testid="nickname-input"
+            type="text"
+            maxlength="16"
+            autocomplete="off"
+            autocapitalize="words"
+            spellcheck="false"
+            enterkeyhint="go"
+            aria-describedby="nickname-hint"
+          />
+          <button id="play" class="play" type="submit" data-testid="play-button">
+            <span id="play-label">Play</span>
+          </button>
+        </div>
+        <p id="nickname-hint" class="hint">Leave empty for a random name.</p>
+      </form>
+
+      <div id="menu-error" class="notice" role="alert" hidden>
+        <p><strong id="menu-error-title"></strong> <span id="menu-error-detail"></span></p>
+        <button id="retry" type="button" class="button">Try again</button>
+      </div>
+
+      <section class="how-to" aria-label="How to play">
+        <ul class="how-to-mouse">
+          <li><span class="key">Mouse</span> Steer towards the pointer</li>
+          <li><kbd class="key">Space</kbd> Split to lunge at smaller spheres</li>
+          <li><kbd class="key">W</kbd> Eject mass to feed or bait</li>
+        </ul>
+        <ul class="how-to-touch">
+          <li><span class="key">Drag</span> Steer from anywhere on the arena</li>
+          <li><span class="key">Split</span> Lunge at smaller spheres</li>
+          <li><span class="key">Eject</span> Throw mass to feed or bait</li>
+        </ul>
+      </section>
+
+      <button id="open-settings" type="button" class="button" data-testid="settings-button">
+        <svg class="icon" aria-hidden="true"><use href="#icon-gear" /></svg>
+        Settings
+      </button>
+    </main>
+
+    <div
+      id="status"
+      class="status"
+      role="status"
+      data-testid="connection-status"
+      data-status="idle"
+    ></div>
+
+    <div id="hud" data-testid="hud" hidden>
+      <section class="vitals" aria-label="Your sphere">
+        <p class="mass">
+          <span class="visually-hidden">Mass</span>
+          <span id="hud-mass" data-testid="hud-mass">0</span>
+        </p>
+        <dl>
+          <div>
+            <dt>Score</dt>
+            <dd id="hud-score" data-testid="hud-score">0</dd>
+          </div>
+          <div>
+            <dt>Rank</dt>
+            <dd id="hud-rank" data-testid="hud-rank">-</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section id="leaderboard" class="leaderboard" data-testid="leaderboard">
+        <h2>
+          <button
+            id="leaderboard-toggle"
+            type="button"
+            data-testid="leaderboard-toggle"
+            aria-expanded="true"
+            aria-controls="leaderboard-list"
+          >
+            Leaders
+            <svg class="icon" aria-hidden="true"><use href="#icon-chevron" /></svg>
+          </button>
+        </h2>
+        <ol id="leaderboard-list"></ol>
+      </section>
+
+      <button id="pause-button" type="button" class="icon-button" aria-label="Pause menu">
+        <svg class="icon" aria-hidden="true"><use href="#icon-pause" /></svg>
+      </button>
+
+      <canvas id="minimap" role="img" aria-label="Your position in the arena"></canvas>
+
+      <div class="actions">
+        <button id="eject-button" type="button" class="action" data-testid="eject-button">
+          <svg aria-hidden="true"><use href="#icon-eject" /></svg>
+          <span class="action-name">Eject</span>
+          <kbd class="key">W</kbd>
+          <span class="action-need"></span>
+        </button>
+        <button id="split-button" type="button" class="action" data-testid="split-button">
+          <svg aria-hidden="true"><use href="#icon-split" /></svg>
+          <span class="action-name">Split</span>
+          <kbd class="key">Space</kbd>
+          <span class="action-need"></span>
+        </button>
+      </div>
+
+      <div
+        id="joystick"
+        class="joystick"
+        data-testid="joystick"
+        data-active="false"
+        aria-hidden="true"
+      >
+        <span></span>
+      </div>
+    </div>
+
+    <dialog id="death" class="dialog" data-testid="death-screen" aria-labelledby="death-title">
+      <h2 id="death-title" tabindex="-1"></h2>
+      <p class="score">
+        <span id="death-score" data-testid="death-score"></span>
+        <span>points</span>
+      </p>
+      <dl class="results">
+        <div>
+          <dt>Final mass</dt>
+          <dd id="death-mass" data-testid="death-mass"></dd>
+        </div>
+        <div>
+          <dt>Best mass</dt>
+          <dd id="death-peak"></dd>
+        </div>
+        <div>
+          <dt>Rank</dt>
+          <dd id="death-rank" data-testid="death-rank"></dd>
+        </div>
+        <div>
+          <dt>Time alive</dt>
+          <dd id="death-time"></dd>
+        </div>
+        <div>
+          <dt>Players absorbed</dt>
+          <dd id="death-kills"></dd>
+        </div>
+      </dl>
+      <div class="dialog-actions">
+        <button id="play-again" type="button" class="button primary" data-testid="play-again">
+          Play again
+        </button>
+        <button id="death-menu" type="button" class="button" data-testid="back-to-menu">
+          Return to menu
+        </button>
+      </div>
+    </dialog>
+
+    <dialog id="pause" class="dialog" aria-labelledby="pause-title">
+      <h2 id="pause-title">Menu</h2>
+      <p>The arena keeps running. Your spheres hold still, but others can still absorb them.</p>
+      <div class="dialog-actions">
+        <button id="resume" type="button" class="button primary" data-testid="resume-button">
+          Resume
+        </button>
+        <button id="pause-settings" type="button" class="button">Settings</button>
+        <button id="pause-leave" type="button" class="button" data-testid="leave-button">
+          Return to menu
+        </button>
+      </div>
+    </dialog>
+
+    <dialog
+      id="settings"
+      class="dialog"
+      data-testid="settings-dialog"
+      aria-labelledby="settings-title"
+    >
+      <form method="dialog">
+        <header>
+          <h2 id="settings-title">Settings</h2>
+          <button class="icon-button" aria-label="Close settings" data-testid="settings-close">
+            <svg class="icon" aria-hidden="true"><use href="#icon-close" /></svg>
+          </button>
+        </header>
+        <div class="setting">
+          <label for="set-volume">Volume</label>
+          <input id="set-volume" type="range" min="0" max="1" step="0.05" />
+        </div>
+        <div class="setting">
+          <label for="set-muted">Mute all sounds</label>
+          <input id="set-muted" type="checkbox" role="switch" />
+        </div>
+        <fieldset class="setting">
+          <legend>Graphics quality</legend>
+          <div class="segmented">
+            <label><input type="radio" name="quality" value="high" /><span>High</span></label>
+            <label><input type="radio" name="quality" value="low" /><span>Low</span></label>
+          </div>
+        </fieldset>
+        <div class="setting">
+          <label for="set-names">Show names</label>
+          <input id="set-names" type="checkbox" role="switch" />
+        </div>
+        <div class="setting">
+          <label for="set-mass">Show mass on spheres</label>
+          <input id="set-mass" type="checkbox" role="switch" />
+        </div>
+        <div class="setting">
+          <label for="set-motion">Reduce motion</label>
+          <input id="set-motion" type="checkbox" role="switch" />
+        </div>
+      </form>
+    </dialog>
+
+    <dialog
+      id="reconnect"
+      class="dialog"
+      data-testid="reconnect-overlay"
+      aria-labelledby="reconnect-title"
+    >
+      <div class="reconnect-orbit" aria-hidden="true"><span></span></div>
+      <h2 id="reconnect-title">Connection lost</h2>
+      <p>Reconnecting. Your spheres stay in the arena for a short while.</p>
+      <div class="dialog-actions">
+        <button id="reconnect-leave" type="button" class="button">
+          Give up and return to menu
+        </button>
+      </div>
+    </dialog>
+
+    <div id="fatal" class="fatal" role="alert" hidden></div>
+    <noscript>Big Sphere.io needs JavaScript to run.</noscript>
+  </body>
+</html>

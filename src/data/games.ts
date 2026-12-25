@@ -1,4 +1,5 @@
 import schlangeArtwork from '@/assets/schlange.svg';
+import bigSphereArtwork from '@/assets/big-sphere.svg';
 import miimBilBakalimArtwork from '@/assets/miim-bil-bakalim.svg';
 
 export interface Game {
@@ -30,5 +31,13 @@ export const games: Game[] = [
     href: '/games/miim-bil-bakalim/',
     artwork: miimBilBakalimArtwork,
     artworkAlt: 'Miim Bil Bakalım gameplay artwork',
+  },
+  {
+    title: 'Big Sphere.io',
+    category: 'Multiplayer Browser Game',
+    description: 'A real-time arena where you eat smaller spheres, outrun bigger ones and climb the leaderboard.',
+    href: '/games/big-sphere/',
+    artwork: bigSphereArtwork,
+    artworkAlt: 'Big Sphere.io gameplay artwork',
   },
 ];

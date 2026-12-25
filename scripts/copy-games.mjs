@@ -95,6 +95,22 @@ async function scanNoLocalhost(dir) {
 }
 await scanNoLocalhost(memeDir);
 
+// Validate the Big Sphere.io Vite build under games/big-sphere/.
+const bigSphereDir = path.join(gamesDir, 'big-sphere');
+const bigSphereIndex = path.join(bigSphereDir, 'index.html');
+await assertFile(bigSphereIndex, `Missing ${bigSphereIndex}. The Big Sphere.io build must exist under games/big-sphere/.`);
+const bigSphereAssets = [...(await readFile(bigSphereIndex, 'utf8')).matchAll(/\/games\/big-sphere\/(assets\/[^"'?\s<>]+)/g)].map((m) => m[1]);
+if (bigSphereAssets.length === 0) {
+  throw new Error('games/big-sphere/index.html must reference /games/big-sphere/assets/. Rebuild with VITE_BASE_PATH=/games/big-sphere/.');
+}
+for (const relAsset of bigSphereAssets) {
+  await assertFile(path.join(bigSphereDir, relAsset), `Asset "${relAsset}" referenced by games/big-sphere/index.html is missing.`);
+}
+const bigSphereEntry = bigSphereAssets.find((asset) => /\/index-[^/]+\.js$/.test(asset));
+if (!bigSphereEntry || !(await readFile(path.join(bigSphereDir, bigSphereEntry), 'utf8')).includes('wss://game-api.wolfscatt.com/big-sphere')) {
+  throw new Error('games/big-sphere/ was not built for the production server. Rebuild it with client/.env.production.');
+}
+
 await cp(gamesDir, path.join(distDir, 'games'), { recursive: true });
 
 // /games/ is served by the main SPA; publish a real index.html there so

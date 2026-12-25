@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Big Sphere.io artwork">
+  <defs>
+    <radialGradient id="sun" cx=".34" cy=".28" r=".85">
+      <stop offset="0" stop-color="#ffeca8"/><stop offset=".45" stop-color="#ffcf3f"/><stop offset="1" stop-color="#d07a1f"/>
+    </radialGradient>
+    <radialGradient id="coral" cx=".34" cy=".28" r=".85">
+      <stop offset="0" stop-color="#ffc9bd"/><stop offset=".45" stop-color="#ff6f61"/><stop offset="1" stop-color="#a42a4a"/>
+    </radialGradient>
+    <radialGradient id="mint" cx=".34" cy=".28" r=".85">
+      <stop offset="0" stop-color="#d0ffe9"/><stop offset=".45" stop-color="#3fdca0"/><stop offset="1" stop-color="#127a72"/>
+    </radialGradient>
+    <radialGradient id="sky" cx=".34" cy=".28" r=".85">
+      <stop offset="0" stop-color="#d3ecff"/><stop offset=".45" stop-color="#4fa8ff"/><stop offset="1" stop-color="#2748b0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="#080d24"/>
+  <g stroke="#5f78d8" stroke-opacity=".12">
+    <path d="M0 56H800M0 112H800M0 168H800M0 224H800M0 280H800M0 336H800M0 392H800"/>
+    <path d="M100 0V450M200 0V450M300 0V450M400 0V450M500 0V450M600 0V450M700 0V450"/>
+  </g>
+  <circle cx="560" cy="215" r="140" fill="url(#sun)"/>
+  <circle cx="752" cy="330" r="74" fill="url(#coral)"/>
+  <circle cx="345" cy="345" r="46" fill="url(#mint)"/>
+  <circle cx="368" cy="92" r="28" fill="url(#sky)"/>
+  <g fill="#ff8fb8"><circle cx="90" cy="70" r="6"/><circle cx="440" cy="400" r="6"/><circle cx="742" cy="70" r="6"/></g>
+  <g fill="#7ee8c4"><circle cx="210" cy="96" r="5"/><circle cx="120" cy="368" r="6"/><circle cx="640" cy="402" r="5"/></g>
+  <g fill="#8fc4ff"><circle cx="270" cy="298" r="5"/><circle cx="45" cy="300" r="5"/><circle cx="710" cy="180" r="6"/></g>
+  <text x="56" y="196" font-family="Orbitron, sans-serif" font-size="46" font-weight="700" fill="#f4f6ff">BIG</text>
+  <text x="56" y="248" font-family="Orbitron, sans-serif" font-size="46" font-weight="700" fill="#ffcf3f">SPHERE.IO</text>
+</svg>
