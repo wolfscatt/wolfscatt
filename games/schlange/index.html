@@ -2,176 +2,389 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>schlange.io</title>
-    <style>:root{--bg-void:#030712;--bg-deep:#060d1f;--bg-panel:#060c1ae0;--bg-panel-elevated:#091124eb;--border-cyan:#38bdf852;--border-cyan-strong:#38bdf8a6;--accent-cyan:#38bdf8;--accent-sky:#7dd3fc;--accent-blue:#0ea5e9;--accent-emerald:#34d399;--accent-amber:#fbbf24;--accent-rose:#fb7185;--text-primary:#f8fafc;--text-secondary:#cbd5e1;--text-muted:#94a3b8;--error-bg:#ef444429;--error-border:#f8717185;--error-text:#fecaca}*,:before,:after{box-sizing:border-box}html,body{width:100%;height:100%;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:var(--bg-void);height:100dvh;color:var(--text-primary);-webkit-font-smoothing:antialiased;margin:0;padding:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;overflow:hidden}button,#leaderboard-toggle{touch-action:manipulation}#app{width:100%;height:100%;touch-action:none;height:100dvh;position:fixed;inset:0}#app>canvas{touch-action:none;width:100%;height:100%;display:block}[hidden]{display:none!important}.sr-only{clip:rect(0, 0, 0, 0);white-space:nowrap;border:0;width:1px;height:1px;margin:-1px;padding:0;position:absolute;overflow:hidden}#status{top:calc(12px + env(safe-area-inset-top,0px));left:calc(12px + env(safe-area-inset-left,0px));z-index:35;-webkit-backdrop-filter:blur(12px);color:var(--text-secondary);letter-spacing:.1em;text-transform:uppercase;pointer-events:none;-webkit-user-select:none;user-select:none;background:#030712c7;border:1px solid #38bdf83d;border-radius:999px;align-items:center;gap:6px;padding:4px 10px;font-size:10px;font-weight:800;line-height:1.2;display:inline-flex;position:fixed;box-shadow:0 4px 14px #0206177a,inset 0 1px #7dd3fc1f}#status:before{content:"";background:var(--accent-cyan);border-radius:999px;flex-shrink:0;width:6px;height:6px;box-shadow:0 0 8px #38bdf8cc}#status[data-status=playing]{color:#a7f3d0;border-color:#34d3995c}#status[data-status=playing]:before{background:var(--accent-emerald);animation:2.2s ease-in-out infinite livePulse;box-shadow:0 0 10px #34d399e6}#status[data-status=connecting],#status[data-status=reconnecting]{color:#fde68a;border-color:#fbbf2466}#status[data-status=connecting]:before,#status[data-status=reconnecting]:before{background:var(--accent-amber);box-shadow:0 0 8px #fbbf24d9}#status[data-status=disconnected],#status[data-status=failed]{color:#fecdd3;border-color:#fb718573}#status[data-status=disconnected]:before,#status[data-status=failed]:before{background:var(--accent-rose);box-shadow:0 0 8px #fb7185d9}#status[data-status=lobby]:before,#status[data-status=left]:before{background:#94a3b8;box-shadow:0 0 6px #94a3b873}@keyframes livePulse{0%,to{opacity:1;transform:scale(1)}50%{opacity:.62;transform:scale(.88)}}#hud{z-index:10;padding:calc(12px + env(safe-area-inset-top,0px)) calc(12px + env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) calc(12px + env(safe-area-inset-left,0px));pointer-events:none;-webkit-user-select:none;user-select:none;justify-content:space-between;align-items:flex-start;gap:12px;display:flex;position:fixed;inset:0}.hud-player-pill{background:linear-gradient(155deg, #0b152ce6, var(--bg-panel));-webkit-backdrop-filter:blur(12px);border:1px solid #38bdf86b;border-left:3px solid var(--accent-cyan);border-radius:12px;flex-direction:column;align-items:flex-start;gap:3px;min-width:176px;max-width:calc(50vw - 18px);margin-top:30px;padding:9px 14px 9px 13px;line-height:1.25;display:flex;box-shadow:0 12px 28px #0206178f,inset 0 1px #7dd3fc29}#hud-player-name{letter-spacing:.01em;color:var(--accent-sky);text-overflow:ellipsis;white-space:nowrap;max-width:190px;font-size:13px;font-weight:800;overflow:hidden}#hud-player-name:empty{display:none}.hud-metrics-row{flex-wrap:nowrap;align-items:center;gap:7px;max-width:100%;display:inline-flex}.hud-divider{color:#94a3b88c;font-weight:700}#score-hud{font-variant-numeric:tabular-nums;color:var(--text-primary);white-space:nowrap;font-size:13px;font-weight:800;display:inline-block}#hud-length{font-variant-numeric:tabular-nums;color:var(--text-secondary);white-space:nowrap;font-size:12px;font-weight:600;display:inline-block}@keyframes scorePulse{0%{color:var(--text-primary);transform:scale(1)}40%{color:var(--accent-cyan);transform:scale(1.12)}to{color:var(--text-primary);transform:scale(1)}}.score-pulse{animation:.28s ease-out scorePulse}#leaderboard{background:linear-gradient(160deg, #0a142ae6, var(--bg-panel));-webkit-backdrop-filter:blur(12px);pointer-events:auto;border:1px solid #38bdf85c;border-radius:12px;min-width:224px;max-width:290px;padding:0;font-size:13px;overflow:hidden;box-shadow:0 12px 28px #0206178f,inset 0 1px #7dd3fc24}.leaderboard-toggle{appearance:none;width:100%;min-width:44px;min-height:44px;color:inherit;font:inherit;text-align:left;cursor:pointer;background:0 0;border:0;justify-content:space-between;align-items:center;gap:8px;margin:0;padding:10px 12px;display:flex}.leaderboard-toggle:hover{background:#38bdf814}.leaderboard-toggle:focus-visible{outline:2px solid var(--accent-cyan);outline-offset:-2px;border-radius:10px}.leaderboard-title{text-transform:uppercase;letter-spacing:.1em;color:var(--text-secondary);white-space:nowrap;font-size:10.5px;font-weight:800}#leaderboard-rank-badge{color:var(--accent-sky);font-variant-numeric:tabular-nums;white-space:nowrap;background:#38bdf82e;border:1px solid #38bdf873;border-radius:999px;margin-left:auto;padding:2px 7px;font-size:10px;font-weight:800;line-height:1.35}.leaderboard-chevron{color:var(--accent-cyan);flex-shrink:0;font-size:11px;line-height:1;transition:transform .15s}#leaderboard[data-collapsed=true] .leaderboard-chevron{transform:rotate(-90deg)}#leaderboard-list{border-top:1px solid #38bdf824;flex-direction:column;gap:3px;margin:0;padding:7px 10px 10px;list-style:none;display:flex}.leaderboard-entry{font-variant-numeric:tabular-nums;color:var(--text-secondary);white-space:nowrap;text-overflow:ellipsis;border-radius:6px;padding:3px 6px;font-size:12.5px;overflow:hidden}.leaderboard-entry--local,.leaderboard-entry[data-local=true]{color:#e0f2fe;background:#38bdf826;border:1px solid #38bdf84d;font-weight:700}#respawn-banner{top:calc(14px + env(safe-area-inset-top,0px));z-index:14;-webkit-backdrop-filter:blur(12px);color:#ffe4e6;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;pointer-events:none;-webkit-user-select:none;user-select:none;background:linear-gradient(135deg,#1e0c18eb,#0f0a18eb);border:1.5px solid #fb7185a6;border-radius:999px;align-items:center;gap:8px;max-width:calc(100vw - 24px);padding:8px 16px;font-size:12px;font-weight:800;display:inline-flex;position:fixed;left:50%;transform:translate(-50%);box-shadow:0 12px 32px #020617ad,0 0 22px #fb718538}.respawn-dot{background:var(--accent-rose);border-radius:999px;flex-shrink:0;width:8px;height:8px;animation:1s ease-in-out infinite livePulse;box-shadow:0 0 10px #fb7185e6}#mobile-controls{z-index:12;pointer-events:none;padding:0 calc(16px + env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) calc(16px + env(safe-area-inset-left,0px));-webkit-user-select:none;user-select:none;flex-direction:column;align-items:center;gap:8px;display:flex;position:fixed;bottom:0;left:0;right:0}#touch-joystick{pointer-events:auto;touch-action:none;background:radial-gradient(circle,#102040d6 0%,#060c1aeb 72%,#38bdf83d 100%);border:2px solid #38bdf8b8;border-radius:999px;justify-content:center;align-items:center;width:124px;height:124px;transition:border-color .12s,box-shadow .12s;display:flex;position:relative;box-shadow:0 0 0 3px #020617d1,0 12px 30px #020617a8,0 0 22px #38bdf838,inset 0 0 20px #38bdf829}#touch-joystick[data-active=true]{border-color:#7dd3fcf5;box-shadow:0 0 0 3px #020617e0,0 12px 32px #020617b8,0 0 30px #38bdf86b,inset 0 0 24px #38bdf847}.joystick-inner-ring{pointer-events:none;border:1px dashed #7dd3fc5c;border-radius:999px;width:56px;height:56px;position:absolute}.joystick-chevrons{pointer-events:none;color:#7dd3fcc2;width:100%;height:100%;transition:color .12s;position:absolute;inset:0}#touch-joystick[data-active=true] .joystick-chevrons{color:#e0f2fe}#touch-joystick-knob{z-index:1;will-change:transform;pointer-events:none;background:radial-gradient(circle at 32% 30%,#e0f2fe 0%,#38bdf8 48%,#0284c7 100%);border:2px solid #e0f2feeb;border-radius:999px;width:50px;height:50px;position:relative;transform:translate(0,0);box-shadow:0 6px 18px #020617b3,0 0 18px #38bdf873,inset 0 -3px 6px #0369a18c}#touch-control-hint{letter-spacing:.04em;color:#e2e8f0;pointer-events:none;background:#060c1acc;border:1px solid #38bdf857;border-radius:999px;padding:3px 11px;font-size:11px;font-weight:700;box-shadow:0 4px 12px #0206178c}#lobby-screen{z-index:20;padding:max(16px, env(safe-area-inset-top,0px)) max(16px, env(safe-area-inset-right,0px)) max(16px, env(safe-area-inset-bottom,0px)) max(16px, env(safe-area-inset-left,0px));-webkit-backdrop-filter:blur(8px);background:radial-gradient(circle at 50% 24%,#0ea5e933,#0000 56%),radial-gradient(circle at 80% 82%,#38bdf81a,#0000 48%),linear-gradient(#030712c7,#030712e6);justify-content:center;align-items:center;display:flex;position:fixed;inset:0}.lobby-card{-webkit-backdrop-filter:blur(14px);text-align:center;background:linear-gradient(165deg,#0a142af0,#050a16f0);border:1px solid #38bdf85c;border-radius:20px;width:min(440px,100%);padding:28px 26px 24px;position:relative;overflow:hidden;box-shadow:0 28px 68px #020617d1,0 0 40px #0ea5e91f,inset 0 1px #7dd3fc38}.lobby-card:before{content:"";background:linear-gradient(90deg, transparent, var(--accent-cyan), transparent);pointer-events:none;height:2px;position:absolute;top:0;left:16%;right:16%}.lobby-badge{color:var(--accent-sky);letter-spacing:.1em;text-transform:uppercase;background:#0ea5e91f;border:1px solid #38bdf852;border-radius:999px;align-items:center;gap:7px;margin-bottom:14px;padding:4px 11px;font-size:10px;font-weight:800;display:inline-flex}.lobby-badge-dot{background:var(--accent-emerald);border-radius:999px;width:6px;height:6px;box-shadow:0 0 8px #34d399e6}.lobby-title{letter-spacing:-.03em;color:var(--text-primary);text-shadow:0 4px 24px #38bdf833;margin:0;font-size:clamp(32px,7vw,40px);font-weight:900;line-height:1.05}.lobby-title-accent{color:var(--accent-cyan);text-shadow:0 0 22px #38bdf88c}.lobby-subtitle{letter-spacing:.04em;color:var(--text-muted);margin:8px 0 22px;font-size:13px;font-weight:600}#lobby-form{text-align:left;flex-direction:column;gap:12px;display:flex}.lobby-field-label{letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:-6px;font-size:10.5px;font-weight:800;display:block}#player-name-input{width:100%;min-height:48px;color:var(--text-primary);-webkit-user-select:text;user-select:text;background:#030712e0;border:1px solid #38bdf857;border-radius:12px;padding:11px 14px;font-family:inherit;font-size:16px;font-weight:600;line-height:1.4;transition:border-color .14s,box-shadow .14s}#player-name-input::placeholder{color:#64748b;font-weight:500}#player-name-input:focus-visible{border-color:var(--accent-cyan);outline:none;box-shadow:0 0 0 3px #38bdf83d}.btn-primary,.btn-secondary{letter-spacing:.02em;cursor:pointer;border-radius:12px;min-height:48px;padding:12px 20px;font-family:inherit;font-size:15px;font-weight:800;transition:background-color .14s,border-color .14s,transform .12s,box-shadow .14s,opacity .14s}.btn-primary{color:#030712;background:linear-gradient(135deg,#38bdf8 0%,#0ea5e9 45%,#0284c7 100%);border:1px solid #bae6fd8c;box-shadow:0 10px 26px #0ea5e957,inset 0 1px #ffffff59}.btn-primary:hover:not(:disabled){background:linear-gradient(135deg,#7dd3fc 0%,#38bdf8 48%,#0ea5e9 100%);box-shadow:0 12px 30px #38bdf87a,inset 0 1px #ffffff73}.btn-secondary{border:1px solid var(--border-cyan);color:var(--text-secondary);background:#0f172ac7}.btn-secondary:hover:not(:disabled){border-color:var(--border-cyan-strong);color:var(--text-primary);background:#1e293be0}.btn-primary:active:not(:disabled),.btn-secondary:active:not(:disabled){transform:translateY(1px)}.btn-primary:disabled,.btn-secondary:disabled{opacity:.55;cursor:not-allowed}.btn-primary:focus-visible,.btn-secondary:focus-visible{outline:3px solid var(--accent-cyan);outline-offset:2px}#lobby-error{background:var(--error-bg);border:1px solid var(--error-border);color:var(--error-text);word-break:break-word;border-radius:10px;margin:12px 0 0;padding:9px 12px;font-size:13px;line-height:1.4}.lobby-controls-grid{text-align:left;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px;display:grid}.lobby-control-tile{background:#0f172a8f;border:1px solid #38bdf82e;border-radius:12px;align-items:flex-start;gap:9px;padding:10px 11px;display:flex}.lobby-control-icon{width:18px;height:18px;color:var(--accent-cyan);flex-shrink:0;margin-top:1px}.lobby-control-title{letter-spacing:.04em;text-transform:uppercase;color:var(--text-primary);font-size:11px;font-weight:800;display:block}.lobby-control-desc{color:var(--text-muted);margin-top:2px;font-size:11.5px;line-height:1.35;display:block}.lobby-instructions{color:var(--text-muted);margin:14px 0 0;font-size:12.5px;line-height:1.45}#connection-overlay{z-index:30;padding:max(16px, env(safe-area-inset-top,0px)) max(16px, env(safe-area-inset-right,0px)) max(16px, env(safe-area-inset-bottom,0px)) max(16px, env(safe-area-inset-left,0px));-webkit-backdrop-filter:blur(10px);background:#030712c7;justify-content:center;align-items:center;display:flex;position:fixed;inset:0}.connection-card{background:linear-gradient(165deg, #0a142af0, var(--bg-panel));-webkit-backdrop-filter:blur(12px);text-align:center;width:min(410px,100%);color:var(--text-primary);border:1px solid #38bdf861;border-radius:18px;padding:26px 24px;box-shadow:0 24px 56px #020617c7,inset 0 1px #7dd3fc29}#connection-overlay-title{color:var(--text-primary);margin:0 0 8px;font-size:20px;font-weight:800;line-height:1.3}#connection-overlay-message{color:var(--text-secondary);word-break:break-word;margin:0;font-size:14px;line-height:1.5}.overlay-actions{flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px;display:flex}@media (max-width:767px),(max-height:500px){#status{top:calc(8px + env(safe-area-inset-top,0px));left:calc(8px + env(safe-area-inset-left,0px));padding:3px 8px;font-size:9.5px}#hud{padding:calc(8px + env(safe-area-inset-top,0px)) calc(8px + env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) calc(8px + env(safe-area-inset-left,0px));gap:8px}.hud-player-pill{border-radius:10px;gap:2px;min-width:0;max-width:calc(50vw - 14px);margin-top:26px;padding:6px 9px 6px 8px}#hud-player-name{max-width:calc(50vw - 34px);font-size:12px}.hud-metrics-row{gap:5px}#score-hud{font-size:11.5px}#hud-length{font-size:11px}#leaderboard{border-radius:10px;min-width:0;max-width:calc(50vw - 14px);font-size:11px}.leaderboard-toggle{gap:5px;padding:7px 9px}.leaderboard-title{font-size:9.5px}#leaderboard-list{max-height:min(200px,100dvh - 140px);padding:5px 7px 7px;overflow-y:auto}.leaderboard-entry{padding:2px 5px;font-size:11px}#respawn-banner{top:calc(92px + env(safe-area-inset-top,0px));padding:6px 12px;font-size:11px}}@media (max-height:500px) and (orientation:landscape){#mobile-controls{padding-left:calc(18px + env(safe-area-inset-left,0px));padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));align-items:flex-start}#touch-joystick{width:96px;height:96px}.joystick-inner-ring{width:44px;height:44px}#touch-joystick-knob{width:40px;height:40px}#touch-control-hint{display:none}#respawn-banner{top:calc(10px + env(safe-area-inset-top,0px))}}@media (max-width:639px){.lobby-card{padding:22px 18px 20px}.lobby-subtitle{margin-bottom:18px;font-size:12.5px}.lobby-controls-grid{gap:8px}.lobby-control-tile{padding:8px 9px}.connection-card{padding:20px 18px}.overlay-actions>button{flex:130px}}@media (prefers-reduced-motion:reduce){.score-pulse,#status[data-status=playing]:before,.respawn-dot{animation:none}.btn-primary,.btn-secondary,#player-name-input,.leaderboard-chevron,#touch-joystick,.joystick-chevrons{transition:none}}</style>
-    <script type="module" crossorigin src="/games/schlange/assets/index-CiniQKWu.js"></script>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <title>Schlange - multiplayer snake in a garden at night</title>
+    <meta
+      name="description"
+      content="Schlange is a free multiplayer snake game in your browser. Eat, grow, cut off your rivals and close a loop around your food to catch it all at once."
+    />
+    <meta name="theme-color" content="#0a1a14" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Schlange" />
+    <meta
+      property="og:description"
+      content="Multiplayer snake in a garden at night. Eat, grow, cut off your rivals and close the loop."
+    />
+    <link rel="icon" type="image/svg+xml" href="/games/schlange/favicon.svg" />
+    <script type="module" crossorigin src="/games/schlange/assets/index-BCWiIozc.js"></script>
+    <link rel="modulepreload" crossorigin href="/games/schlange/assets/net-CeQ90fme.js">
+    <link rel="modulepreload" crossorigin href="/games/schlange/assets/three-BdsmfcoH.js">
+    <link rel="stylesheet" crossorigin href="/games/schlange/assets/index-C-XHC8m6.css">
   </head>
-  <body>
-    <div id="status" data-testid="connection-status" data-status="lobby">lobby</div>
-    <div id="hud" hidden>
-      <div class="hud-player-pill">
-        <span id="hud-player-name" data-testid="hud-player-name"></span>
-        <div class="hud-metrics-row">
-          <span id="score-hud" data-testid="score-hud">Score: 0</span>
-          <span class="hud-divider" aria-hidden="true">·</span>
-          <span id="hud-length" data-testid="hud-length">Length: 0</span>
-        </div>
-      </div>
-      <section id="leaderboard" data-testid="leaderboard" data-collapsed="false">
-        <button
-          id="leaderboard-toggle"
-          data-testid="leaderboard-toggle"
-          class="leaderboard-toggle"
-          type="button"
-          aria-expanded="true"
-          aria-controls="leaderboard-list"
-        >
-          <span class="leaderboard-title">Leaderboard</span>
-          <span id="leaderboard-rank-badge" data-testid="leaderboard-rank-badge" hidden></span>
-          <span class="leaderboard-chevron" aria-hidden="true">▾</span>
-        </button>
-        <ol id="leaderboard-list" data-testid="leaderboard-list"></ol>
-      </section>
-    </div>
-    <div id="respawn-banner" data-testid="respawn-banner" role="status" aria-live="polite" hidden>
-      <span class="respawn-dot" aria-hidden="true"></span>
-      <span>ELIMINATED — Respawning...</span>
-    </div>
-    <div id="mobile-controls" data-testid="mobile-controls" hidden>
-      <div
-        id="touch-joystick"
-        data-testid="touch-joystick"
-        data-active="false"
-        aria-label="Touch steering control"
-      >
-        <span class="joystick-inner-ring" aria-hidden="true"></span>
-        <svg class="joystick-chevrons" viewBox="0 0 124 124" fill="none" aria-hidden="true">
+  <body data-phase="menu" data-input="mouse" data-hand="right">
+    <canvas id="stage" aria-label="Game arena"></canvas>
+
+    <svg width="0" height="0" aria-hidden="true" class="defs">
+      <symbol id="icon-gear" viewBox="0 0 24 24">
+        <path
+          d="M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8Z M12 2.8v2.4 M12 18.8v2.4 M2.8 12h2.4 M18.8 12h2.4 M5.5 5.5l1.7 1.7 M16.8 16.8l1.7 1.7 M5.5 18.5l1.7-1.7 M16.8 7.2l1.7-1.7"
+        />
+      </symbol>
+      <symbol id="icon-pause" viewBox="0 0 24 24"><path d="M8.5 5.5v13 M15.5 5.5v13" /></symbol>
+      <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6" /></symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12 M18 6 6 18" /></symbol>
+      <symbol id="icon-bot" viewBox="0 0 24 24">
+        <path
+          d="M5 9.5h14v9H5Z M12 9.5V5 M12 4.6v.01 M9.2 13.6v.8 M14.8 13.6v.8 M2.4 12.5v3 M21.6 12.5v3"
+        />
+      </symbol>
+      <symbol id="icon-boost" viewBox="0 0 32 32">
+        <path d="m5 7 9 9-9 9 M17 7l9 9-9 9" />
+      </symbol>
+      <symbol id="icon-magnet" viewBox="0 0 24 24">
+        <path d="M5 4v8a7 7 0 0 0 14 0V4h-4.4v8a2.6 2.6 0 0 1-5.2 0V4Z M5 8h4.4 M14.6 8H19" />
+      </symbol>
+      <symbol id="icon-nectar" viewBox="0 0 24 24">
+        <path
+          d="M12 3.2c3.4 4.6 6 7.6 6 11.2a6 6 0 0 1-12 0c0-3.6 2.6-6.6 6-11.200Z M9.3 14.600a2.8 2.8 0 0 0 2.4 2.8"
+        />
+      </symbol>
+      <symbol id="icon-molt" viewBox="0 0 24 24">
+        <path
+          d="M12 12.6a1.6 1.6 0 1 1 1.6-1.600c0 2.8-4.8 3-5.2-.4C8 6.4 15.6 5.6 16.8 10.800c1.2 5.6-6.8 8.4-10.8 5.2-3.2-2.6-3-8.2 0-11"
+        />
+      </symbol>
+      <symbol id="icon-apple" viewBox="0 0 24 24">
+        <path
+          d="M12 8.400c-2-1.6-6.8-1.4-6.8 4 0 4.2 2.8 8 5 8 .8 0 1-.4 1.8-.4s1 .4 1.8.4c2.2 0 5-3.8 5-8 0-5.4-4.8-5.6-6.8-4Z M12 8.400c0-2 .8-3.8 2.8-4.8"
+        />
+      </symbol>
+    </svg>
+
+    <main id="menu" data-testid="menu">
+      <h1 class="wordmark">
+        <span class="visually-hidden">Schlange</span>
+        <svg viewBox="0 0 452 122" aria-hidden="true">
+          <g class="wordmark-shade">
+            <path d="M62 30C54 10 18 10 17 33s47 17 47 41-37 29-50 11" />
+            <path
+              d="M118 58a19 19 0 1 0 0 27 M140 22v69 M140 72a17 18 0 0 1 34 0v19 M197 22v69 M257 53v38 M257 72a19 19 0 1 0-38 0 19 19 0 0 0 38 0 M280 53v38 M280 72a17 18 0 0 1 34 0v19 M375 53v41a19 19 0 0 1-36 8 M375 72a19 19 0 1 0-38 0 19 19 0 0 0 38 0 M398 74h38a19 19 0 1 0-6 12"
+            />
+          </g>
           <path
-            d="M55 15L62 8L69 15"
-            stroke="currentColor"
-            stroke-width="2.4"
-            stroke-linecap="round"
-            stroke-linejoin="round"
+            class="wordmark-letters"
+            d="M118 58a19 19 0 1 0 0 27 M140 22v69 M140 72a17 18 0 0 1 34 0v19 M197 22v69 M257 53v38 M257 72a19 19 0 1 0-38 0 19 19 0 0 0 38 0 M280 53v38 M280 72a17 18 0 0 1 34 0v19 M375 53v41a19 19 0 0 1-36 8 M375 72a19 19 0 1 0-38 0 19 19 0 0 0 38 0 M398 74h38a19 19 0 1 0-6 12"
           />
-          <path
-            d="M109 55L116 62L109 69"
-            stroke="currentColor"
-            stroke-width="2.4"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-          <path
-            d="M55 109L62 116L69 109"
-            stroke="currentColor"
-            stroke-width="2.4"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-          <path
-            d="M15 55L8 62L15 69"
-            stroke="currentColor"
-            stroke-width="2.4"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
+          <g class="wordmark-snake">
+            <path class="tongue" d="M71 34l12 5m0 0 8-1m-8 1 5 6" />
+            <path class="skin" d="M62 30C54 10 18 10 17 33s47 17 47 41-37 29-50 11" />
+            <path class="bands" d="M62 30C54 10 18 10 17 33s47 17 47 41-37 29-50 11" />
+            <path class="shine" d="M57 21C46 9 20 14 21 32s42 15 45 38" />
+            <ellipse class="head" cx="63" cy="29" rx="13" ry="11" transform="rotate(24 63 29)" />
+            <circle cx="61" cy="22" r="5.4" fill="#fffbea" />
+            <circle cx="70" cy="30" r="5.4" fill="#fffbea" />
+            <circle cx="63" cy="23.4" r="2.9" fill="#15101c" />
+            <circle cx="72" cy="31.4" r="2.9" fill="#15101c" />
+          </g>
         </svg>
-        <div id="touch-joystick-knob" data-testid="touch-joystick-knob"></div>
-      </div>
-      <span id="touch-control-hint" data-testid="touch-control-hint">Drag to steer</span>
-    </div>
-    <div id="app"></div>
-    <section id="lobby-screen" data-testid="lobby-screen" aria-label="Arena Lobby">
-      <div class="lobby-card">
-        <div class="lobby-badge">
-          <span class="lobby-badge-dot" aria-hidden="true"></span>
-          <span>Live 30 Hz Server · Multiplayer Arena</span>
+      </h1>
+
+      <!-- Keeps the space free in which the chosen snake performs. -->
+      <div id="menu-stage" aria-hidden="true"></div>
+
+      <form id="join-form" class="join" novalidate>
+        <div id="menu-error" class="notice" role="alert" hidden>
+          <p><strong id="menu-error-title"></strong> <span id="menu-error-detail"></span></p>
+          <button id="retry" type="button" class="button">Try again</button>
         </div>
-        <h1 class="lobby-title">SCHLANGE<span class="lobby-title-accent">.IO</span></h1>
-        <p class="lobby-subtitle">Slither. Outmaneuver. Dominate the Grid.</p>
-        <form id="lobby-form">
-          <label for="player-name-input" class="lobby-field-label">Pilot Callsign</label>
-          <input
-            id="player-name-input"
-            data-testid="player-name-input"
-            type="text"
-            maxlength="16"
-            autocomplete="nickname"
-            placeholder="Enter display name (optional)"
-          />
-          <button
-            id="play-now-button"
-            data-testid="play-now-button"
-            class="btn-primary"
-            type="submit"
-          >
-            Play Now
+        <div class="join-row">
+          <div class="field">
+            <label for="nickname">Name</label>
+            <input
+              id="nickname"
+              data-testid="nickname-input"
+              type="text"
+              maxlength="16"
+              autocomplete="off"
+              autocapitalize="words"
+              spellcheck="false"
+              enterkeyhint="go"
+            />
+          </div>
+          <button id="play" class="play" type="submit" data-testid="play-button">
+            <span id="play-label">Play</span>
           </button>
-        </form>
-        <p id="lobby-error" data-testid="lobby-error" role="alert" hidden></p>
-        <div class="lobby-controls-grid" aria-hidden="true">
-          <div class="lobby-control-tile">
-            <svg class="lobby-control-icon" viewBox="0 0 24 24" fill="none">
-              <path
-                d="M5 3L19 12L12 13.5L9 20L5 3Z"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linejoin="round"
-              />
-            </svg>
-            <div>
-              <span class="lobby-control-title">Mouse Steer</span>
-              <span class="lobby-control-desc">Aim cursor anywhere on screen</span>
-            </div>
-          </div>
-          <div class="lobby-control-tile">
-            <svg class="lobby-control-icon" viewBox="0 0 24 24" fill="none">
-              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
-              <circle cx="12" cy="12" r="3.5" fill="currentColor" />
-            </svg>
-            <div>
-              <span class="lobby-control-title">360° Touch Stick</span>
-              <span class="lobby-control-desc">Drag joystick or open arena</span>
-            </div>
-          </div>
         </div>
-        <p class="lobby-instructions">
-          Collect glowing energy orbs to grow longer and climb the live leaderboard.
+        <fieldset class="skins">
+          <legend>
+            Your skin: <span id="skin-name" class="species" data-testid="skin-name"></span>
+          </legend>
+          <div id="menu-skins" class="skin-row" data-testid="skin-picker"></div>
+        </fieldset>
+      </form>
+
+      <section class="how-to" aria-label="How to play">
+        <ul>
+          <li><strong>Don’t hit other snakes.</strong> Your own body is safe.</li>
+          <li><strong>Hold to boost.</strong> Speed costs mass.</li>
+          <li><strong>Close a loop.</strong> Everything inside counts double.</li>
+        </ul>
+      </section>
+
+      <div class="menu-corner">
+        <p id="menu-best" class="menu-best" hidden>
+          Your best <strong id="menu-best-mass" data-testid="menu-best"></strong>
         </p>
+        <button
+          id="open-settings"
+          type="button"
+          class="icon-button"
+          aria-label="Settings"
+          data-testid="settings-button"
+        >
+          <svg class="icon" aria-hidden="true"><use href="#icon-gear" /></svg>
+        </button>
       </div>
-    </section>
+    </main>
+
     <div
-      id="connection-overlay"
-      data-testid="connection-overlay"
+      id="status"
+      class="status"
       role="status"
-      aria-live="polite"
-      aria-atomic="true"
-      hidden
-    >
-      <div class="connection-card">
-        <h2 id="connection-overlay-title" data-testid="connection-overlay-title"></h2>
-        <p id="connection-overlay-message" data-testid="connection-overlay-message"></p>
-        <div class="overlay-actions">
+      data-testid="connection-status"
+      data-status="idle"
+    ></div>
+
+    <div id="hud" data-testid="hud" hidden>
+      <section class="vitals" aria-label="Your snake">
+        <p class="mass">
+          <span id="hud-mass" data-testid="hud-mass">0</span>
+          <span class="unit">mass</span>
+        </p>
+        <dl>
+          <div>
+            <dt class="visually-hidden">Rank</dt>
+            <dd id="hud-rank" data-testid="hud-rank">-</dd>
+          </div>
+          <div>
+            <dt>Kills</dt>
+            <dd id="hud-kills" data-testid="hud-kills">0</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section id="leaderboard" class="leaderboard" data-testid="leaderboard">
+        <h2>
           <button
-            id="rejoin-button"
-            data-testid="rejoin-button"
-            class="btn-primary"
+            id="leaderboard-toggle"
             type="button"
-            hidden
+            data-testid="leaderboard-toggle"
+            aria-expanded="true"
+            aria-controls="leaderboard-list"
           >
-            Rejoin Arena
+            Longest snakes
+            <svg class="icon" aria-hidden="true"><use href="#icon-chevron" /></svg>
           </button>
-          <button
-            id="back-to-lobby-button"
-            data-testid="back-to-lobby-button"
-            class="btn-secondary"
-            type="button"
-            hidden
-          >
-            Back to Lobby
-          </button>
-        </div>
+        </h2>
+        <ol id="leaderboard-list"></ol>
+      </section>
+
+      <button
+        id="pause-button"
+        type="button"
+        class="icon-button"
+        aria-label="Pause menu"
+        data-testid="pause-button"
+      >
+        <svg class="icon" aria-hidden="true"><use href="#icon-pause" /></svg>
+      </button>
+
+      <ul id="feed" class="feed" aria-label="Arena news" data-testid="feed"></ul>
+
+      <div id="headline" class="headline" role="status" data-testid="headline" hidden>
+        <strong id="headline-title"></strong>
+        <span id="headline-detail"></span>
+      </div>
+
+      <p id="hint" class="hint" role="status" data-testid="hint" hidden></p>
+
+      <ul class="powers" aria-label="Active power-ups">
+        <li id="power-magnet" data-kind="magnet" hidden>
+          <svg role="img" aria-label="Magnet"><use href="#icon-magnet" /></svg>
+        </li>
+        <li id="power-nectar" data-kind="nectar" hidden>
+          <svg role="img" aria-label="Nectar"><use href="#icon-nectar" /></svg>
+        </li>
+        <li id="power-molt" data-kind="molt" hidden>
+          <svg role="img" aria-label="Spare skin"><use href="#icon-molt" /></svg>
+        </li>
+      </ul>
+
+      <canvas id="minimap" role="img" aria-label="Map of the garden"></canvas>
+
+      <div id="gold-arrow" class="gold-arrow" aria-hidden="true" hidden>
+        <svg id="gold-arrow-needle" class="needle" viewBox="-28 -28 56 56">
+          <path d="M27 0 17-8v16Z" />
+        </svg>
+        <svg class="apple"><use href="#icon-apple" /></svg>
+      </div>
+
+      <button id="boost-button" type="button" class="boost" data-testid="boost-button">
+        <svg aria-hidden="true"><use href="#icon-boost" /></svg>
+        <span class="boost-name">Boost</span>
+        <span id="boost-need" class="boost-need"></span>
+      </button>
+
+      <div
+        id="joystick"
+        class="joystick"
+        data-testid="joystick"
+        data-active="false"
+        aria-hidden="true"
+      >
+        <span></span>
       </div>
     </div>
+
+    <dialog
+      id="death"
+      class="dialog"
+      data-testid="death-screen"
+      aria-labelledby="death-title"
+      data-guarded="true"
+    >
+      <header class="death-head">
+        <h2 id="death-title" tabindex="-1" data-testid="death-title"></h2>
+        <div id="death-killer" class="killer" hidden></div>
+      </header>
+      <div class="death-score">
+        <p>
+          <span id="death-mass" class="big" data-testid="death-mass"></span>
+          <span>mass</span>
+        </p>
+        <p id="death-record" class="record" data-testid="death-record" hidden>Your new best!</p>
+      </div>
+      <dl class="results">
+        <div>
+          <dt>Best so far</dt>
+          <dd id="death-best" data-testid="death-best"></dd>
+        </div>
+        <div>
+          <dt>Rank</dt>
+          <dd id="death-rank" data-testid="death-rank"></dd>
+        </div>
+        <div>
+          <dt>Time alive</dt>
+          <dd id="death-time"></dd>
+        </div>
+        <div>
+          <dt>Snakes stopped</dt>
+          <dd id="death-kills"></dd>
+        </div>
+        <div>
+          <dt>Biggest loop</dt>
+          <dd id="death-loop"></dd>
+        </div>
+      </dl>
+      <fieldset class="skins">
+        <legend>Next skin</legend>
+        <div id="death-skins" class="skin-row"></div>
+      </fieldset>
+      <div class="dialog-actions">
+        <button id="play-again" type="button" class="button primary" data-testid="play-again">
+          Play again
+        </button>
+        <button id="death-menu" type="button" class="button" data-testid="back-to-menu">
+          Return to menu
+        </button>
+      </div>
+    </dialog>
+
+    <dialog id="pause" class="dialog" aria-labelledby="pause-title" data-testid="pause-dialog">
+      <h2 id="pause-title">Paused for you only</h2>
+      <p>The garden stays awake. Your snake keeps crawling straight ahead.</p>
+      <div class="dialog-actions">
+        <button id="resume" type="button" class="button primary" data-testid="resume-button">
+          Resume
+        </button>
+        <button id="pause-settings" type="button" class="button">Settings</button>
+        <button id="pause-leave" type="button" class="button" data-testid="leave-button">
+          Return to menu
+        </button>
+      </div>
+    </dialog>
+
+    <dialog
+      id="settings"
+      class="dialog"
+      data-testid="settings-dialog"
+      aria-labelledby="settings-title"
+    >
+      <form method="dialog">
+        <header>
+          <h2 id="settings-title">Settings</h2>
+          <button class="icon-button" aria-label="Close settings" data-testid="settings-close">
+            <svg class="icon" aria-hidden="true"><use href="#icon-close" /></svg>
+          </button>
+        </header>
+        <div class="setting">
+          <label for="set-volume">Volume</label>
+          <input id="set-volume" type="range" min="0" max="1" step="0.05" />
+        </div>
+        <div class="setting">
+          <label for="set-ambience">Crickets and wind</label>
+          <input id="set-ambience" type="range" min="0" max="1" step="0.05" />
+        </div>
+        <div class="setting">
+          <label for="set-muted">Mute all sounds</label>
+          <input id="set-muted" type="checkbox" role="switch" />
+        </div>
+        <fieldset class="setting">
+          <legend>Graphics quality</legend>
+          <div class="segmented">
+            <label><input type="radio" name="quality" value="high" /><span>High</span></label>
+            <label><input type="radio" name="quality" value="low" /><span>Low</span></label>
+          </div>
+        </fieldset>
+        <div class="setting">
+          <label for="set-names">Show names</label>
+          <input id="set-names" type="checkbox" role="switch" />
+        </div>
+        <div class="setting">
+          <label for="set-ping">Show ping</label>
+          <input id="set-ping" type="checkbox" role="switch" />
+        </div>
+        <div class="setting">
+          <label for="set-left">Boost button on the left</label>
+          <input id="set-left" type="checkbox" role="switch" />
+        </div>
+        <div class="setting">
+          <label for="set-motion">Reduce motion</label>
+          <input id="set-motion" type="checkbox" role="switch" />
+        </div>
+      </form>
+    </dialog>
+
+    <dialog
+      id="reconnect"
+      class="dialog"
+      data-testid="reconnect-overlay"
+      aria-labelledby="reconnect-title"
+    >
+      <h2 id="reconnect-title">Connection lost</h2>
+      <p>Reconnecting. Your snake stays in the garden for a short while.</p>
+      <div class="crawl" aria-hidden="true"><span></span></div>
+      <div class="dialog-actions">
+        <button id="reconnect-leave" type="button" class="button">
+          Give up and return to menu
+        </button>
+      </div>
+    </dialog>
+
+    <div id="fatal" class="fatal" role="alert" hidden></div>
+    <noscript>Schlange needs JavaScript to run.</noscript>
   </body>
 </html>

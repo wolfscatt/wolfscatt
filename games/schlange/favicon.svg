@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#0d2119" />
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M47 21C43 10 19 9 18 23s28 9 28 23-22 15-29 5" stroke="#081410" stroke-width="16" />
+    <path d="M47 21C43 10 19 9 18 23s28 9 28 23-22 15-29 5" stroke="#f0442e" stroke-width="11.5" />
+    <path
+      d="M47 21C43 10 19 9 18 23s28 9 28 23-22 15-29 5"
+      stroke="#ffe08a"
+      stroke-width="11.5"
+      stroke-linecap="butt"
+      stroke-dasharray="6 10"
+      stroke-dashoffset="-17"
+    />
+    <path d="M47 27v6m0 0-3 4m3-4 3 4" stroke="#ff8aa0" stroke-width="2.4" />
+  </g>
+  <circle cx="47" cy="21" r="8" fill="#f0442e" />
+  <circle cx="43" cy="20" r="3.4" fill="#fff" />
+  <circle cx="51" cy="20" r="3.4" fill="#fff" />
+  <circle cx="43" cy="21.2" r="1.8" fill="#14101c" />
+  <circle cx="51" cy="21.2" r="1.8" fill="#14101c" />
+</svg>
