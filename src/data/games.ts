@@ -1,6 +1,7 @@
 import schlangeArtwork from '@/assets/schlange.svg';
 import bigSphereArtwork from '@/assets/big-sphere.svg';
 import miimBilBakalimArtwork from '@/assets/miim-bil-bakalim.svg';
+import unlockArtwork from '@/assets/unlock.svg';
 
 export interface Game {
   title: string;
@@ -39,5 +40,13 @@ export const games: Game[] = [
     href: '/games/big-sphere/',
     artwork: bigSphereArtwork,
     artworkAlt: 'Big Sphere.io gameplay artwork',
+  },
+  {
+    title: 'UNLOCK',
+    category: 'Puzzle',
+    description: 'A 3D mechanical puzzle game with 100 levels and five different lock mechanics.',
+    href: '/games/unlock/',
+    artwork: unlockArtwork,
+    artworkAlt: 'UNLOCK 3D mechanical puzzle artwork',
   },
 ];

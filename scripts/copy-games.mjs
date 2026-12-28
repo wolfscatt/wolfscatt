@@ -111,6 +111,30 @@ if (!bigSphereEntry || !(await readFile(path.join(bigSphereDir, bigSphereEntry),
   throw new Error('games/big-sphere/ was not built for the production server. Rebuild it with client/.env.production.');
 }
 
+// Validate the UNLOCK Three.js Vite build under games/unlock/.
+const unlockDir = path.join(gamesDir, 'unlock');
+const unlockIndex = path.join(unlockDir, 'index.html');
+const unlockFavicon = path.join(unlockDir, 'favicon.svg');
+await assertFile(unlockIndex, `Missing ${unlockIndex}. The UNLOCK build must exist under games/unlock/.`);
+await assertFile(unlockFavicon, `Missing ${unlockFavicon}. Ensure games/unlock/favicon.svg is present.`);
+const unlockHtml = await readFile(unlockIndex, 'utf8');
+if (unlockHtml.includes('href="./favicon.svg"') || !unlockHtml.includes('href="/games/unlock/favicon.svg"')) {
+  throw new Error('games/unlock/index.html must reference /games/unlock/favicon.svg. Rebuild UNLOCK with VITE_BASE_PATH=/games/unlock/.');
+}
+const unlockAssets = [...unlockHtml.matchAll(/\/games\/unlock\/(assets\/[^"'?\s<>]+)/g)].map((m) => m[1]);
+if (unlockAssets.length < 2) {
+  throw new Error('games/unlock/index.html must reference /games/unlock/assets/. Rebuild UNLOCK with VITE_BASE_PATH=/games/unlock/.');
+}
+for (const relAsset of unlockAssets) {
+  await assertFile(path.join(unlockDir, relAsset), `Asset "${relAsset}" referenced by games/unlock/index.html is missing.`);
+}
+for (const file of (await readdir(path.join(unlockDir, 'assets'))).filter((f) => /\.(js|css)$/i.test(f))) {
+  const assetContent = await readFile(path.join(unlockDir, 'assets', file), 'utf8');
+  if (/__UNLOCK_DEBUG__/.test(assetContent) || /\b(?:https?|wss?):\/\/(?:localhost|127\.0\.0\.1)\b/i.test(assetContent)) {
+    throw new Error(`games/unlock/assets/${file} contains forbidden debug or localhost references. Rebuild UNLOCK for production.`);
+  }
+}
+
 await cp(gamesDir, path.join(distDir, 'games'), { recursive: true });
 
 // /games/ is served by the main SPA; publish a real index.html there so

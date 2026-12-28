@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="UNLOCK 3D mechanical puzzle artwork">
+  <defs>
+    <radialGradient id="lamp" cx="0.68" cy="0.44" r="0.58">
+      <stop offset="0" stop-color="#2e3540"/>
+      <stop offset="0.48" stop-color="#1b1f26"/>
+      <stop offset="1" stop-color="#101216"/>
+    </radialGradient>
+    <radialGradient id="brassGlow" cx="0.68" cy="0.50" r="0.34">
+      <stop offset="0" stop-color="#d9b66d" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#d9b66d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="steelArch" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef2f7"/>
+      <stop offset="0.35" stop-color="#a8b2c0"/>
+      <stop offset="0.7" stop-color="#6b7585"/>
+      <stop offset="1" stop-color="#cfd6e0"/>
+    </linearGradient>
+    <linearGradient id="chassisGrad" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#2f3640"/>
+      <stop offset="0.5" stop-color="#1c2027"/>
+      <stop offset="1" stop-color="#13161b"/>
+    </linearGradient>
+    <linearGradient id="brassGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#efd08c"/>
+      <stop offset="0.48" stop-color="#c39652"/>
+      <stop offset="1" stop-color="#8b6633"/>
+    </linearGradient>
+    <linearGradient id="brassVertical" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3d89b"/>
+      <stop offset="0.5" stop-color="#b58a4a"/>
+      <stop offset="1" stop-color="#7c5a35"/>
+    </linearGradient>
+    <linearGradient id="plugGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e5c378"/>
+      <stop offset="0.55" stop-color="#a87e40"/>
+      <stop offset="1" stop-color="#6e5028"/>
+    </linearGradient>
+    <linearGradient id="emeraldLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#d9b66d" stop-opacity="0.3"/>
+      <stop offset="0.5" stop-color="#63b58b" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#d9b66d" stop-opacity="0.3"/>
+    </linearGradient>
+    <filter id="dropShadow" x="-15%" y="-15%" width="140%" height="145%">
+      <feDropShadow dx="-10" dy="16" stdDeviation="14" flood-color="#050608" flood-opacity="0.72"/>
+    </filter>
+  </defs>
+
+  <!-- Charcoal workshop surface -->
+  <rect width="800" height="450" fill="url(#lamp)"/>
+  <rect width="800" height="450" fill="url(#brassGlow)"/>
+
+  <!-- Subtle drafting grid -->
+  <g stroke="#b58a4a" stroke-opacity="0.055" stroke-width="1">
+    <path d="M0 56H800M0 112H800M0 168H800M0 224H800M0 280H800M0 336H800M0 392H800"/>
+    <path d="M100 0V450M200 0V450M300 0V450M400 0V450M500 0V450M600 0V450M700 0V450"/>
+  </g>
+
+  <!-- Horology dial rings engraved behind mechanism -->
+  <g fill="none" stroke="#d9b66d">
+    <circle cx="556" cy="232" r="196" stroke-opacity="0.09" stroke-width="1"/>
+    <circle cx="556" cy="232" r="154" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="4 6"/>
+    <circle cx="556" cy="232" r="118" stroke-opacity="0.08" stroke-width="1"/>
+  </g>
+
+  <!-- Faint background gear wheel accent (upper right) -->
+  <g transform="translate(698 118)" fill="#b58a4a" fill-opacity="0.11" stroke="#d9b66d" stroke-opacity="0.18" stroke-width="1.2">
+    <circle r="44"/>
+    <circle r="18" fill="#171a20"/>
+    <g stroke-width="8" stroke="#b58a4a" stroke-opacity="0.14">
+      <line x1="0" y1="-53" x2="0" y2="-41"/>
+      <line x1="0" y1="41" x2="0" y2="53"/>
+      <line x1="-53" y1="0" x2="-41" y2="0"/>
+      <line x1="41" y1="0" x2="53" y2="0"/>
+      <line x1="-37" y1="-37" x2="-29" y2="-29"/>
+      <line x1="29" y1="29" x2="37" y2="37"/>
+      <line x1="37" y1="-37" x2="29" y2="-29"/>
+      <line x1="-29" y1="29" x2="-37" y2="37"/>
+    </g>
+  </g>
+
+  <!-- 3D Cutaway Mechanical Padlock -->
+  <g transform="translate(556 238)" filter="url(#dropShadow)">
+    <!-- Brushed steel shackle arch -->
+    <path
+      d="M-66 -74 V-126 C-66 -170 66 -170 66 -126 V-74"
+      fill="none"
+      stroke="url(#steelArch)"
+      stroke-width="24"
+      stroke-linecap="round"
+    />
+    <!-- Inner specular highlight along shackle -->
+    <path
+      d="M-68 -80 V-126 C-68 -164 62 -164 62 -126 V-80"
+      fill="none"
+      stroke="#ffffff"
+      stroke-opacity="0.34"
+      stroke-width="3.5"
+      stroke-linecap="round"
+    />
+    <!-- Brass shackle collars -->
+    <rect x="-82" y="-88" width="32" height="12" rx="3" fill="url(#brassGrad)" stroke="#efd08c" stroke-opacity="0.5" stroke-width="1"/>
+    <rect x="50" y="-88" width="32" height="12" rx="3" fill="url(#brassGrad)" stroke="#efd08c" stroke-opacity="0.5" stroke-width="1"/>
+
+    <!-- Beveled 3D steel padlock depth edge -->
+    <rect x="-120" y="-76" width="248" height="214" rx="22" fill="#0d0f13"/>
+    <!-- Primary padlock chassis -->
+    <rect x="-124" y="-78" width="248" height="212" rx="20" fill="url(#chassisGrad)" stroke="#4c5564" stroke-width="1.5"/>
+    <!-- Inner machined face -->
+    <rect x="-112" y="-66" width="224" height="188" rx="14" fill="#171a20" stroke="#2f3640" stroke-width="1"/>
+
+    <!-- Corner hex bolts -->
+    <g>
+      <circle cx="-96" cy="-50" r="7" fill="url(#brassGrad)"/><circle cx="-96" cy="-50" r="3" fill="#121418"/>
+      <circle cx="96" cy="-50" r="7" fill="url(#brassGrad)"/><circle cx="96" cy="-50" r="3" fill="#121418"/>
+      <circle cx="-96" cy="106" r="7" fill="url(#brassGrad)"/><circle cx="-96" cy="106" r="3" fill="#121418"/>
+      <circle cx="96" cy="106" r="7" fill="url(#brassGrad)"/><circle cx="96" cy="106" r="3" fill="#121418"/>
+    </g>
+
+    <!-- Recessed cutaway pin window -->
+    <rect x="-88" y="-44" width="176" height="94" rx="6" fill="#0e1014" stroke="url(#brassGrad)" stroke-width="4.5"/>
+
+    <!-- Alignment status jewels on upper bezel -->
+    <circle cx="-52" cy="-51" r="4.5" fill="#63b58b" stroke="#d9b66d" stroke-width="1.5"/>
+    <circle cx="0" cy="-51" r="4.5" fill="#63b58b" stroke="#d9b66d" stroke-width="1.5"/>
+    <circle cx="52" cy="-51" r="4.5" fill="#d9b66d" stroke="#8b6633" stroke-width="1.5"/>
+
+    <!-- Glowing shear line -->
+    <line x1="-84" y1="4" x2="84" y2="4" stroke="url(#emeraldLine)" stroke-width="2.5"/>
+
+    <!-- Pin Channel 1 (aligned) -->
+    <g transform="translate(-52 0)">
+      <rect x="-16" y="-39" width="32" height="84" fill="#16191f"/>
+      <!-- Helical spring -->
+      <path d="M-7 -37 L7 -31 L-7 -25 L7 -19 L-7 -13" fill="none" stroke="#b9c2cf" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Steel driver pin -->
+      <rect x="-8" y="-12" width="16" height="14" rx="2" fill="url(#steelArch)"/>
+      <!-- Brass key pin & stem -->
+      <rect x="-8" y="6" width="16" height="20" rx="2" fill="url(#brassVertical)"/>
+      <rect x="-3.5" y="26" width="7" height="20" fill="#b58a4a"/>
+      <!-- Thumb handle -->
+      <rect x="-15" y="18" width="30" height="10" rx="2.5" fill="url(#brassGrad)" stroke="#f6dfa8" stroke-opacity="0.55" stroke-width="0.9"/>
+    </g>
+
+    <!-- Pin Channel 2 (aligned) -->
+    <g transform="translate(0 0)">
+      <rect x="-16" y="-39" width="32" height="84" fill="#16191f"/>
+      <path d="M-7 -37 L7 -32 L-7 -27 L7 -22 L-7 -17" fill="none" stroke="#b9c2cf" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="-8" y="-15" width="16" height="17" rx="2" fill="url(#steelArch)"/>
+      <rect x="-8" y="6" width="16" height="18" rx="2" fill="url(#brassVertical)"/>
+      <rect x="-3.5" y="24" width="7" height="22" fill="#b58a4a"/>
+      <rect x="-15" y="4" width="30" height="10" rx="2.5" fill="url(#brassGrad)" stroke="#f6dfa8" stroke-opacity="0.55" stroke-width="0.9"/>
+    </g>
+
+    <!-- Pin Channel 3 (slightly below shear line, mid-action) -->
+    <g transform="translate(52 0)">
+      <rect x="-16" y="-39" width="32" height="84" fill="#16191f"/>
+      <path d="M-7 -37 L7 -29 L-7 -21 L7 -13 L-7 -5" fill="none" stroke="#b9c2cf" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="-8" y="-4" width="16" height="16" rx="2" fill="url(#steelArch)"/>
+      <rect x="-8" y="14" width="16" height="18" rx="2" fill="url(#brassVertical)"/>
+      <rect x="-3.5" y="32" width="7" height="14" fill="#b58a4a"/>
+      <rect x="-15" y="24" width="30" height="10" rx="2.5" fill="url(#brassGrad)" stroke="#f6dfa8" stroke-opacity="0.55" stroke-width="0.9"/>
+    </g>
+
+    <!-- Coupling brass linkage rod between pin 2 and pin 3 -->
+    <line x1="0" y1="9" x2="52" y2="29" stroke="#c39652" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="0" cy="9" r="3.2" fill="#f3d89b"/>
+    <circle cx="52" cy="29" r="3.2" fill="#f3d89b"/>
+
+    <!-- Rotating Brass Cylinder -->
+    <g transform="translate(0 88)">
+      <circle r="33" fill="url(#steelArch)" stroke="#14171c" stroke-width="2"/>
+      <circle r="27" fill="#181c22" stroke="#63b58b" stroke-opacity="0.7" stroke-width="2"/>
+      <circle r="22" fill="url(#plugGrad)"/>
+      <!-- Keyway turn lever -->
+      <rect x="-5.5" y="-17" width="11" height="34" rx="2.5" fill="url(#steelArch)" stroke="#14171c" stroke-width="1"/>
+      <rect x="-2" y="-12" width="4" height="24" rx="1" fill="#101216"/>
+    </g>
+  </g>
+
+  <!-- Left Title Block (matching WolfscattDev card conventions) -->
+  <g transform="translate(56 0)">
+    <!-- Subtle brass accent bar -->
+    <rect x="0" y="124" width="44" height="3" fill="url(#brassGrad)"/>
+    <text x="0" y="190" font-family="Orbitron, Inter, sans-serif" font-size="52" font-weight="700" letter-spacing="6" fill="#e8e3d8">UNLOCK</text>
+    <text x="2" y="224" font-family="Inter, sans-serif" font-size="14" font-weight="600" letter-spacing="3" fill="#d9b66d">3D MECHANICAL PUZZLE</text>
+
+    <!-- Compact mechanism pills -->
+    <g transform="translate(0 256)" font-family="Inter, sans-serif" font-size="11" font-weight="600" letter-spacing="1.4">
+      <rect x="0" y="0" width="94" height="28" rx="4" fill="#1e222a" stroke="#b58a4a" stroke-opacity="0.45"/>
+      <text x="47" y="18" text-anchor="middle" fill="#e8e3d8">100 LOCKS</text>
+
+      <rect x="104" y="0" width="118" height="28" rx="4" fill="#1e222a" stroke="#b58a4a" stroke-opacity="0.45"/>
+      <text x="163" y="18" text-anchor="middle" fill="#d9b66d">5 MECHANICS</text>
+
+      <rect x="0" y="38" width="132" height="28" rx="4" fill="#182420" stroke="#63b58b" stroke-opacity="0.5"/>
+      <text x="66" y="56" text-anchor="middle" fill="#63b58b">DAILY LOCK</text>
+    </g>
+  </g>
+</svg>

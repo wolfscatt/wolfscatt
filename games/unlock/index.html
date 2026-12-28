@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#17191D" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta
+      name="description"
+      content="UNLOCK — A tactile 3D mechanical puzzle game with 100 handcrafted locks across pins, sliders, rings, gears, pressure plates, and Daily Lock challenges."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="UNLOCK — Mechanical Puzzle" />
+    <meta
+      property="og:description"
+      content="Crack 100 handcrafted 3D mechanical locks across five mechanisms and daily challenges right in your browser."
+    />
+    <meta property="og:url" content="https://wolfscatt.com/games/unlock/" />
+    <link rel="icon" type="image/svg+xml" href="/games/unlock/favicon.svg" />
+    <title>UNLOCK — Mechanical Puzzle</title>
+    <style>
+      html,
+      body,
+      #app {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background: #17191d;
+        color: #e8e3d8;
+        font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      }
+      .ul-boot {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        text-align: center;
+        padding: 24px;
+        background: radial-gradient(circle at 50% 42%, #242931 0%, #17191d 62%, #0f1114 100%);
+      }
+      .ul-boot__title {
+        margin: 0;
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: 0.24em;
+        color: #e8e3d8;
+      }
+      .ul-boot__sub {
+        margin: 0;
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #d9b66d;
+      }
+      .ul-boot--noscript {
+        z-index: 999;
+      }
+    </style>
+    <script type="module" crossorigin src="/games/unlock/assets/index-BPuotmM5.js"></script>
+    <link rel="modulepreload" crossorigin href="/games/unlock/assets/three-C136IhVZ.js">
+    <link rel="stylesheet" crossorigin href="/games/unlock/assets/index-C3dYKs8e.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="3D mechanical lock puzzle"></canvas>
+      <div id="ui-root">
+        <div class="ul-boot" role="status" aria-live="polite">
+          <p class="ul-boot__title">UNLOCK</p>
+          <p class="ul-boot__sub">Initializing Workshop…</p>
+        </div>
+      </div>
+    </div>
+    <noscript>
+      <div class="ul-boot ul-boot--noscript" role="alert">
+        <p class="ul-boot__title">UNLOCK</p>
+        <p class="ul-boot__sub">JavaScript and WebGL are required to play UNLOCK.</p>
+      </div>
+    </noscript>
+  </body>
+</html>
